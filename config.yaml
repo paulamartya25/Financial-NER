@@ -1,0 +1,27 @@
+﻿model:
+  name: "nlpaueb/sec-bert-base"
+  num_labels: 279          # 139 entity types x 2 (BIO) + O
+
+training:
+  learning_rate: 2e-5
+  batch_size: 16
+  epochs: 5
+  weight_decay: 0.01
+  warmup_steps: 500
+  max_length: 512
+
+data:
+  dataset_name: "nlpaueb/finer-139"
+  train_split: "train"
+  val_split: "validation"
+  test_split: "test"
+
+paths:
+  data_dir: "./data"
+  model_dir: "./models"
+  results_dir: "./results"
+  checkpoints_dir: "./models/checkpoints"
+
+wandb:
+  project: "financial-ner"
+  entity: "your-username"
